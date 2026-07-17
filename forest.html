@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>II — Forest | Wild Current</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Public+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="wipe"></div>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<div class="progress-bar"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav__mark" data-transition>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1C8 1 3 4 3 9C3 12 5 14.5 8 14.5C11 14.5 13 12 13 9C13 4 8 1 8 1Z" stroke="#d4a94a" stroke-width="1.2"/><path d="M8 4V13" stroke="#d4a94a" stroke-width="1"/></svg>
+    Wild Current
+  </a>
+</nav>
+
+<button class="nav__toggle" id="navToggle" aria-label="Toggle chapter index">
+  <span></span><span></span><span></span>
+</button>
+
+<div class="nav__overlay" id="navOverlay">
+  <div class="nav__chapters">
+    <a href="index.html" class="nav__chapter" data-transition>Prologue<span class="nav__chapter-sub">BEGIN THE JOURNEY</span></a>
+    <a href="savanna.html" class="nav__chapter" data-transition>I — Savanna<span class="nav__chapter-sub">ELEPHANTS &amp; LIONS</span></a>
+    <a href="forest.html" class="nav__chapter" data-transition>II — Forest<span class="nav__chapter-sub">WOLF, FOX &amp; SEQUOIA</span></a>
+    <a href="sky.html" class="nav__chapter" data-transition>III — Sky<span class="nav__chapter-sub">OWL &amp; HUMMINGBIRD</span></a>
+    <a href="depths.html" class="nav__chapter" data-transition>IV — Depths<span class="nav__chapter-sub">REEF, CANOPY &amp; FALLS</span></a>
+  </div>
+</div>
+
+<main>
+
+  <section class="section">
+    <div class="section__bg-wrap"><img class="section__bg" src="img/sequoias.jpg" alt="Looking up through towering sunlit sequoia trees"></div>
+    <div class="section__scrim"></div>
+    <div class="section__content">
+      <div class="section__eyebrow"><span>CHAPTER II</span></div>
+      <h1 class="section__title">
+        <span class="line"><span>The</span></span>
+        <span class="line"><span>Forest</span></span>
+      </h1>
+      <p class="section__desc">Where sequoias have stood since before written language, and something moves through the undergrowth just out of sight.</p>
+      <div class="section__meta"><span>SEQUOIADENDRON GIGANTEUM</span><span>CANIS LUPUS</span><span>VULPES VULPES</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel__label reveal-up">FIELD NOTE 02</div>
+    <h2 class="panel__title reveal-up">A wolf pack's howl can travel ten miles through still forest air.</h2>
+    <p class="reveal-up" style="color:var(--mist-dim); max-width:60ch; margin-top:24px; font-size:1.05rem; line-height:1.75;">
+      Each howl carries individual signature — pack members recognize each other by pitch and cadence alone. It's less alarm call, more roll call: a way of holding a scattered family together across the trees.
+    </p>
+  </section>
+
+  <div class="duo">
+    <div class="duo__item"><img src="img/wolf.jpg" alt="Gray wolf standing alert in an open field"><span class="duo__caption">DARK MORPH GRAY WOLF</span></div>
+    <div class="duo__item"><img src="img/fox.jpg" alt="Red fox resting in forest grass"><span class="duo__caption">RED FOX AT REST</span></div>
+  </div>
+
+  <section class="section" style="min-height:80vh;">
+    <div class="section__bg-wrap"><img class="section__bg" src="img/sequoias.jpg" alt="Sunlight filtering through sequoia canopy"></div>
+    <div class="section__scrim"></div>
+    <div class="section__content">
+      <div class="section__eyebrow"><span>OLD GROWTH</span></div>
+      <h1 class="section__title" style="font-size:clamp(2.2rem,6vw,4.5rem);">
+        <span class="line"><span>Some trees</span></span>
+        <span class="line"><span>outlive empires.</span></span>
+      </h1>
+      <p class="section__desc">The oldest sequoias began growing before Rome was founded — and they're still writing new rings.</p>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="quote__mark">"</div>
+    <p class="quote__text">Between every two pines is a doorway to a new world.</p>
+    <div class="quote__attr">JOHN MUIR</div>
+  </section>
+
+  <a href="sky.html" data-transition class="next-chapter">
+    <div class="next-chapter__bg"><img src="img/owl.jpg" alt="Snowy owl in flight"></div>
+    <div class="next-chapter__inner">
+      <div class="next-chapter__label">CONTINUE TO CHAPTER III</div>
+      <h2 class="next-chapter__title">Rise to the Sky →</h2>
+    </div>
+  </a>
+
+</main>
+
+<footer class="site-footer">
+  <span>WILD CURRENT — CHAPTER II: FOREST</span>
+  <a href="savanna.html" data-transition>← BACK TO SAVANNA</a>
+</footer>
+
+<script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

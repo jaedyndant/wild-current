@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>III — Sky | Wild Current</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Public+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="wipe"></div>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<div class="progress-bar"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav__mark" data-transition>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1C8 1 3 4 3 9C3 12 5 14.5 8 14.5C11 14.5 13 12 13 9C13 4 8 1 8 1Z" stroke="#d4a94a" stroke-width="1.2"/><path d="M8 4V13" stroke="#d4a94a" stroke-width="1"/></svg>
+    Wild Current
+  </a>
+</nav>
+
+<button class="nav__toggle" id="navToggle" aria-label="Toggle chapter index">
+  <span></span><span></span><span></span>
+</button>
+
+<div class="nav__overlay" id="navOverlay">
+  <div class="nav__chapters">
+    <a href="index.html" class="nav__chapter" data-transition>Prologue<span class="nav__chapter-sub">BEGIN THE JOURNEY</span></a>
+    <a href="savanna.html" class="nav__chapter" data-transition>I — Savanna<span class="nav__chapter-sub">ELEPHANTS &amp; LIONS</span></a>
+    <a href="forest.html" class="nav__chapter" data-transition>II — Forest<span class="nav__chapter-sub">WOLF, FOX &amp; SEQUOIA</span></a>
+    <a href="sky.html" class="nav__chapter" data-transition>III — Sky<span class="nav__chapter-sub">OWL &amp; HUMMINGBIRD</span></a>
+    <a href="depths.html" class="nav__chapter" data-transition>IV — Depths<span class="nav__chapter-sub">REEF, CANOPY &amp; FALLS</span></a>
+  </div>
+</div>
+
+<main>
+
+  <section class="section">
+    <div class="section__bg-wrap"><img class="section__bg" src="img/owl.jpg" alt="Snowy owl in flight over open terrain"></div>
+    <div class="section__scrim"></div>
+    <div class="section__content">
+      <div class="section__eyebrow"><span>CHAPTER III</span></div>
+      <h1 class="section__title">
+        <span class="line"><span>The</span></span>
+        <span class="line"><span>Sky</span></span>
+      </h1>
+      <p class="section__desc">Between silent wingbeats and fifty flaps a second — two entirely different ways of belonging to the air.</p>
+      <div class="section__meta"><span>BUBO SCANDIACUS</span><span>TROCHILIDAE</span><span>ARCTIC TO TROPICS</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel__label reveal-up">FIELD NOTE 03</div>
+    <h2 class="panel__title reveal-up">A snowy owl's feathers are serrated to erase the sound of flight.</h2>
+    <p class="reveal-up" style="color:var(--mist-dim); max-width:60ch; margin-top:24px; font-size:1.05rem; line-height:1.75;">
+      Comb-like edges on the leading feather break up turbulent air, dropping the owl's wingbeat below the hearing range of its prey. It doesn't approach quietly — it approaches as if it were never there at all.
+    </p>
+  </section>
+
+  <div class="duo">
+    <div class="duo__item"><img src="img/owl.jpg" alt="Snowy owl mid-flight"><span class="duo__caption">SNOWY OWL, MID-FLIGHT</span></div>
+    <div class="duo__item"><img src="img/hummingbird.jpg" alt="Rufous-tailed hummingbird feeding"><span class="duo__caption">RUFOUS-TAILED HUMMINGBIRD</span></div>
+  </div>
+
+  <section class="section" style="min-height:80vh;">
+    <div class="section__bg-wrap"><img class="section__bg" src="img/hummingbird.jpg" alt="Hummingbird hovering near a flower"></div>
+    <div class="section__scrim"></div>
+    <div class="section__content">
+      <div class="section__eyebrow"><span>THE OTHER EXTREME</span></div>
+      <h1 class="section__title" style="font-size:clamp(2.2rem,6vw,4.5rem);">
+        <span class="line"><span>A heart that beats</span></span>
+        <span class="line"><span>1,200 times a minute.</span></span>
+      </h1>
+      <p class="section__desc">Hummingbirds burn energy so fast they enter a hibernation-like torpor every single night just to survive until dawn.</p>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="quote__mark">"</div>
+    <p class="quote__text">A bird does not sing because it has an answer. It sings because it has a song.</p>
+    <div class="quote__attr">MAYA ANGELOU</div>
+  </section>
+
+  <a href="depths.html" data-transition class="next-chapter">
+    <div class="next-chapter__bg"><img src="img/waterfall.jpg" alt="Waterfall in a dense jungle"></div>
+    <div class="next-chapter__inner">
+      <div class="next-chapter__label">CONTINUE TO CHAPTER IV</div>
+      <h2 class="next-chapter__title">Descend to the Depths →</h2>
+    </div>
+  </a>
+
+</main>
+
+<footer class="site-footer">
+  <span>WILD CURRENT — CHAPTER III: SKY</span>
+  <a href="forest.html" data-transition>← BACK TO FOREST</a>
+</footer>
+
+<script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

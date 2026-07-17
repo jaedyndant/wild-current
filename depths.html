@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IV — Depths | Wild Current</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Public+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="wipe"></div>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+<div class="progress-bar"></div>
+
+<nav class="nav">
+  <a href="index.html" class="nav__mark" data-transition>
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1C8 1 3 4 3 9C3 12 5 14.5 8 14.5C11 14.5 13 12 13 9C13 4 8 1 8 1Z" stroke="#d4a94a" stroke-width="1.2"/><path d="M8 4V13" stroke="#d4a94a" stroke-width="1"/></svg>
+    Wild Current
+  </a>
+</nav>
+
+<button class="nav__toggle" id="navToggle" aria-label="Toggle chapter index">
+  <span></span><span></span><span></span>
+</button>
+
+<div class="nav__overlay" id="navOverlay">
+  <div class="nav__chapters">
+    <a href="index.html" class="nav__chapter" data-transition>Prologue<span class="nav__chapter-sub">BEGIN THE JOURNEY</span></a>
+    <a href="savanna.html" class="nav__chapter" data-transition>I — Savanna<span class="nav__chapter-sub">ELEPHANTS &amp; LIONS</span></a>
+    <a href="forest.html" class="nav__chapter" data-transition>II — Forest<span class="nav__chapter-sub">WOLF, FOX &amp; SEQUOIA</span></a>
+    <a href="sky.html" class="nav__chapter" data-transition>III — Sky<span class="nav__chapter-sub">OWL &amp; HUMMINGBIRD</span></a>
+    <a href="depths.html" class="nav__chapter" data-transition>IV — Depths<span class="nav__chapter-sub">REEF, CANOPY &amp; FALLS</span></a>
+  </div>
+</div>
+
+<main>
+
+  <section class="section">
+    <div class="section__bg-wrap"><img class="section__bg" src="img/waterfall.jpg" alt="Tall waterfall in a dense jungle canopy"></div>
+    <div class="section__scrim"></div>
+    <div class="section__content">
+      <div class="section__eyebrow"><span>CHAPTER IV</span></div>
+      <h1 class="section__title">
+        <span class="line"><span>The</span></span>
+        <span class="line"><span>Depths</span></span>
+      </h1>
+      <p class="section__desc">Where rainforest canopy meets falling water meets coral reef — three worlds stacked on top of each other, each one its own gravity.</p>
+      <div class="section__meta"><span>RAINFOREST CANOPY</span><span>CORAL REEF SYSTEMS</span><span>MONSOON WATERSHEDS</span></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel__label reveal-up">FIELD NOTE 04</div>
+    <h2 class="panel__title reveal-up">A single rainforest canopy can hold more species than an entire continent's grassland.</h2>
+    <p class="reveal-up" style="color:var(--mist-dim); max-width:60ch; margin-top:24px; font-size:1.05rem; line-height:1.75;">
+      The canopy layer — sunlit, wind-swept, sixty meters up — is its own separate ecosystem from the forest floor below. Scientists estimate that up to half of all terrestrial species may live in canopies they've never once touched ground from.
+    </p>
+  </section>
+
+  <div class="duo">
+    <div class="duo__item"><img src="img/rainforest-canopy.jpg" alt="View up through a rainforest canopy"><span class="duo__caption">CANOPY, LOOKING UP</span></div>
+    <div class="duo__item"><img src="img/coral-reef.jpg" alt="Coral reef fish swimming among coral"><span class="duo__caption">REEF FISH, SHALLOW WATER</span></div>
+  </div>
+
+  <section class="section" style="min-height:80vh;">
+    <div class="section__bg-wrap"><img class="section__bg" src="img/waterfall.jpg" alt="Waterfall cascading through dense jungle"></div>
+    <div class="section__scrim"></div>
+    <div class="section__content">
+      <div class="section__eyebrow"><span>WHERE IT ALL MEETS</span></div>
+      <h1 class="section__title" style="font-size:clamp(2.2rem,6vw,4.5rem);">
+        <span class="line"><span>Every reef began</span></span>
+        <span class="line"><span>as falling water.</span></span>
+      </h1>
+      <p class="section__desc">Rain becomes river becomes runoff becomes the nutrient current that feeds an entire reef system, miles downstream.</p>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="quote__mark">"</div>
+    <p class="quote__text">In wildness is the preservation of the world.</p>
+    <div class="quote__attr">HENRY DAVID THOREAU</div>
+  </section>
+
+  <a href="index.html" data-transition class="next-chapter">
+    <div class="next-chapter__bg"><img src="img/hero-elephants.jpg" alt="Savanna at golden hour"></div>
+    <div class="next-chapter__inner">
+      <div class="next-chapter__label">END OF THE JOURNEY</div>
+      <h2 class="next-chapter__title">Return to the Beginning →</h2>
+    </div>
+  </a>
+
+</main>
+
+<footer class="site-footer">
+  <span>WILD CURRENT — CHAPTER IV: DEPTHS</span>
+  <a href="sky.html" data-transition>← BACK TO SKY</a>
+</footer>
+
+<script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
