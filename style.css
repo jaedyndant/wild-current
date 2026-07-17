@@ -43,33 +43,54 @@ img { display: block; max-width: 100%; }
 
 h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.01em; }
 
-/* ---------- custom cursor (organic dot + ring) ---------- */
-.cursor-dot, .cursor-ring {
+/* ---------- custom cursor: morphing gooey blob that swallows a word on hover ---------- */
+.cursor-blob {
   position: fixed;
   top: 0; left: 0;
   pointer-events: none;
   z-index: 9999;
+  width: 14px; height: 14px;
   border-radius: 50%;
-  transform: translate(-50%, -50%);
-}
-.cursor-dot {
-  width: 6px; height: 6px;
   background: var(--gold);
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  transition: width 0.45s cubic-bezier(0.16,1,0.3,1), height 0.45s cubic-bezier(0.16,1,0.3,1),
+              border-radius 0.45s cubic-bezier(0.16,1,0.3,1), background 0.3s ease;
 }
-.cursor-ring {
-  width: 34px; height: 34px;
-  border: 1px solid var(--gold-dim);
-  transition: width 0.25s ease, height 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+.cursor-blob.hover {
+  width: 88px; height: 88px;
+  background: var(--mist);
+  border-radius: 50%;
 }
-.cursor-ring.hover {
-  width: 60px; height: 60px;
-  background: rgba(212,169,74,0.08);
-  border-color: var(--gold);
+.cursor-blob.text-mode {
+  border-radius: 8px;
+}
+.cursor-label {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 10000;
+  pointer-events: none;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--forest);
+  transform: translate(-50%, -50%) scale(0);
+  white-space: nowrap;
+  opacity: 0;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease;
+}
+.cursor-label.show {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
 }
 @media (max-width: 900px) {
-  .cursor-dot, .cursor-ring { display: none; }
+  .cursor-blob, .cursor-label { display: none; }
   body { cursor: auto; }
 }
+
+/* SVG goo filter host (invisible, just applies filter to cursor layer) */
+.goo-wrap { filter: url(#gooey); position: fixed; inset: 0; z-index: 9999; pointer-events: none; }
 
 /* ---------- grain overlay for texture ---------- */
 .grain {
@@ -98,9 +119,15 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing:
    ============================================================ */
 .nav {
   position: fixed;
-  top: 28px;
-  left: 28px;
+  top: 0;
+  left: 0;
   z-index: 100;
+  width: 100%;
+  padding: 28px clamp(1.5rem, 4vw, 3rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: difference;
 }
 
 .nav__mark {
@@ -111,43 +138,38 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing:
   font-size: 15px;
   letter-spacing: 0.02em;
   color: var(--mist);
-  background: rgba(12,31,22,0.5);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--line);
-  padding: 10px 16px;
-  border-radius: 40px;
 }
 
 .nav__mark svg { flex-shrink: 0; }
+.nav__mark svg path { stroke: var(--mist) !important; }
 
 .nav__toggle {
-  position: fixed;
-  top: 28px;
-  right: 28px;
+  position: relative;
   z-index: 100;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  width: 46px;
-  height: 46px;
-  align-items: center;
+  gap: 6px;
+  width: 32px;
+  height: 20px;
+  align-items: flex-end;
   justify-content: center;
-  background: rgba(12,31,22,0.5);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--line);
-  border-radius: 50%;
+  background: none;
+  border: none;
+  cursor: pointer;
 }
 
 .nav__toggle span {
-  width: 18px;
+  width: 100%;
   height: 1px;
   background: var(--mist);
-  transition: transform 0.3s ease, opacity 0.3s ease;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.3s ease, width 0.3s ease;
 }
+.nav__toggle span:nth-child(2) { width: 60%; }
+.nav__toggle:hover span { width: 100%; }
 
-.nav__toggle.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav__toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); width: 100%; }
 .nav__toggle.open span:nth-child(2) { opacity: 0; }
-.nav__toggle.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+.nav__toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); width: 100%; }
 
 .nav__overlay {
   position: fixed;
@@ -181,6 +203,16 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing:
   padding: 6px 20px;
   position: relative;
   transition: color 0.3s ease;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.nav__chapter-index {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--gold-dim);
+  letter-spacing: 0.05em;
 }
 
 .nav__chapter:hover, .nav__chapter.current { color: var(--gold); }
@@ -292,30 +324,68 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing:
   max-width: 20ch;
 }
 
-.panel__grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(2rem, 5vw, 5rem);
-  margin-top: clamp(2rem, 5vw, 4rem);
-  align-items: start;
+/* ---------- field-journal stat cluster: circular count dial, not template grid ---------- */
+.field-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(2.5rem, 6vw, 6rem);
+  margin-top: clamp(3rem, 7vw, 5rem);
+  align-items: center;
 }
 
-.panel__stat {
-  border-top: 1px solid var(--line);
-  padding-top: 18px;
+.field-stat {
+  position: relative;
+  width: clamp(120px, 14vw, 168px);
+  height: clamp(120px, 14vw, 168px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.panel__stat-num {
+.field-stat svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.field-stat circle.track {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.field-stat circle.progress {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+}
+
+.field-stat__inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.field-stat__num {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
   color: var(--gold);
+  display: block;
+  line-height: 1;
 }
 
-.panel__stat-label {
-  font-size: 12px;
-  letter-spacing: 0.08em;
+.field-stat__label {
+  font-size: 9.5px;
+  letter-spacing: 0.1em;
   color: var(--moss);
   margin-top: 6px;
+  display: block;
+  max-width: 80px;
 }
 
 /* ---------- gallery duo (two images side by side, different heights) ---------- */
@@ -445,6 +515,94 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 500; letter-spacing:
 
 /* ---------- reveal utility ---------- */
 .reveal-up { opacity: 0; transform: translateY(40px); }
+
+/* ---------- clip-path image reveal (curtain wipe rather than plain fade) ---------- */
+.clip-reveal {
+  overflow: hidden;
+}
+.clip-reveal img,
+.clip-reveal video {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.15);
+}
+
+/* ---------- horizontal pinned filmstrip ---------- */
+.filmstrip-pin {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--forest);
+}
+
+.filmstrip-track {
+  position: absolute;
+  top: 0; left: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding: 0 8vw;
+  will-change: transform;
+}
+
+.filmstrip-heading {
+  position: absolute;
+  top: clamp(2rem, 6vw, 4rem);
+  left: clamp(1.5rem, 7vw, 6rem);
+  z-index: 2;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+}
+
+.filmstrip-card {
+  position: relative;
+  flex-shrink: 0;
+  width: clamp(280px, 30vw, 460px);
+  height: clamp(360px, 50vh, 560px);
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.filmstrip-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.filmstrip-card__tag {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--mist);
+  background: rgba(12,31,22,0.55);
+  backdrop-filter: blur(6px);
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.filmstrip-card--text {
+  display: flex;
+  align-items: center;
+  background: var(--forest-2);
+  padding: 2.5rem;
+}
+
+.filmstrip-card--text h3 {
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  line-height: 1.15;
+}
+
+/* ---------- magnetic wrapper (target for JS transform) ---------- */
+.magnetic { display: inline-block; will-change: transform; }
+
+/* ---------- char-split hero title support ---------- */
+.split-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
 
 /* ---------- scroll progress bar ---------- */
 .progress-bar {

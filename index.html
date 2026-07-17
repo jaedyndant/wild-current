@@ -16,8 +16,8 @@
 
 <div class="grain"></div>
 <div class="wipe"></div>
-<div class="cursor-dot"></div>
-<div class="cursor-ring"></div>
+<div class="cursor-blob"></div>
+<div class="cursor-label"></div>
 <div class="progress-bar"></div>
 
 <nav class="nav">
@@ -60,7 +60,7 @@
       </p>
       <div class="section__meta" style="justify-content:center;">
         <span>4 CHAPTERS</span>
-        <span>10 FIELD PHOTOGRAPHS</span>
+        <span>14 FIELD PHOTOGRAPHS</span>
         <span>EST. READ 6 MIN</span>
       </div>
     </div>
@@ -70,38 +70,65 @@
   <section class="panel">
     <div class="panel__label reveal-up">THE PREMISE</div>
     <h2 class="panel__title reveal-up">Nature does not scroll in one direction. Neither does this.</h2>
-    <div class="panel__grid">
-      <p class="reveal-up" style="color:var(--mist-dim); font-size:1.05rem; line-height:1.75; max-width:52ch;">
-        Every reveal on this site is bidirectional — scroll down and the wild comes into focus; scroll back up and it recedes, exactly as it arrived. Nothing is a one-shot animation. It breathes with you.
-      </p>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
-        <div class="panel__stat reveal-up">
-          <div class="panel__stat-num">04</div>
-          <div class="panel__stat-label">CHAPTERS TO EXPLORE</div>
+    <p class="reveal-up" style="color:var(--mist-dim); font-size:1.05rem; line-height:1.75; max-width:52ch; margin-top:24px;">
+      Every reveal on this site is bidirectional — scroll down and the wild comes into focus; scroll back up and it recedes, exactly as it arrived. Nothing is a one-shot animation. It breathes with you.
+    </p>
+    <div class="field-stats">
+      <div class="field-stat" data-value="4" data-max="4" data-count-to="4">
+        <svg viewBox="0 0 148 148"><circle class="track" cx="74" cy="74" r="70"/><circle class="progress" cx="74" cy="74" r="70"/></svg>
+        <div class="field-stat__inner">
+          <span class="field-stat__num">0</span>
+          <span class="field-stat__label">CHAPTERS TO EXPLORE</span>
         </div>
-        <div class="panel__stat reveal-up">
-          <div class="panel__stat-num">10</div>
-          <div class="panel__stat-label">HIGH-RES FIELD PHOTOS</div>
+      </div>
+      <div class="field-stat" data-value="14" data-max="14" data-count-to="14">
+        <svg viewBox="0 0 148 148"><circle class="track" cx="74" cy="74" r="70"/><circle class="progress" cx="74" cy="74" r="70"/></svg>
+        <div class="field-stat__inner">
+          <span class="field-stat__num">0</span>
+          <span class="field-stat__label">HIGH-RES FIELD PHOTOS</span>
         </div>
-        <div class="panel__stat reveal-up">
-          <div class="panel__stat-num">100%</div>
-          <div class="panel__stat-label">SCROLL-REACTIVE</div>
+      </div>
+      <div class="field-stat" data-value="100" data-max="100" data-count-to="100" data-suffix="%">
+        <svg viewBox="0 0 148 148"><circle class="track" cx="74" cy="74" r="70"/><circle class="progress" cx="74" cy="74" r="70"/></svg>
+        <div class="field-stat__inner">
+          <span class="field-stat__num">0%</span>
+          <span class="field-stat__label">SCROLL-REACTIVE</span>
         </div>
-        <div class="panel__stat reveal-up">
-          <div class="panel__stat-num">∞</div>
-          <div class="panel__stat-label">TIMES YOU CAN REWIND</div>
+      </div>
+      <div class="field-stat" data-value="1" data-max="1">
+        <svg viewBox="0 0 148 148"><circle class="track" cx="74" cy="74" r="70"/><circle class="progress" cx="74" cy="74" r="70"/></svg>
+        <div class="field-stat__inner">
+          <span class="field-stat__num">∞</span>
+          <span class="field-stat__label">TIMES YOU CAN REWIND</span>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- HORIZONTAL FILMSTRIP: pinned, scroll-scrubbed -->
+  <section class="filmstrip-pin">
+    <div class="filmstrip-heading">SCROLL TO PAN — FIELD ARCHIVE</div>
+    <div class="filmstrip-track">
+      <div class="filmstrip-card"><img src="img/hero-elephants.jpg" alt="Elephants at watering hole"><span class="filmstrip-card__tag">SAVANNA, DAWN</span></div>
+      <div class="filmstrip-card"><img src="img/lions.jpg" alt="Lion pride resting"><span class="filmstrip-card__tag">PRIDE AT REST</span></div>
+      <div class="filmstrip-card filmstrip-card--text">
+        <h3>Every frame here was shot in the field — no renders, no generated stock.</h3>
+      </div>
+      <div class="filmstrip-card"><img src="img/wolf.jpg" alt="Gray wolf"><span class="filmstrip-card__tag">GRAY WOLF</span></div>
+      <div class="filmstrip-card"><img src="img/sequoias.jpg" alt="Sequoia canopy"><span class="filmstrip-card__tag">OLD GROWTH</span></div>
+      <div class="filmstrip-card"><img src="img/owl.jpg" alt="Snowy owl in flight"><span class="filmstrip-card__tag">SNOWY OWL</span></div>
+      <div class="filmstrip-card"><img src="img/waterfall-dramatic.jpg" alt="Rainforest waterfall"><span class="filmstrip-card__tag">RAINFOREST FALLS</span></div>
+      <div class="filmstrip-card"><img src="img/coral-reef.jpg" alt="Great Barrier Reef coral"><span class="filmstrip-card__tag">GREAT BARRIER REEF</span></div>
+    </div>
+  </section>
+
   <!-- CHAPTER PREVIEW DUO -->
   <div class="duo">
-    <a href="savanna.html" data-transition class="duo__item">
+    <a href="savanna.html" data-transition data-cursor="ENTER" class="duo__item clip-reveal">
       <img src="img/lions.jpg" alt="Lion pride resting in South Luangwa National Park">
       <span class="duo__caption">CHAPTER I — SAVANNA</span>
     </a>
-    <a href="forest.html" data-transition class="duo__item">
+    <a href="forest.html" data-transition data-cursor="ENTER" class="duo__item clip-reveal">
       <img src="img/wolf.jpg" alt="Dark morph gray wolf standing in an open field">
       <span class="duo__caption">CHAPTER II — FOREST</span>
     </a>
@@ -115,11 +142,11 @@
   </section>
 
   <!-- NEXT CHAPTER CTA -->
-  <a href="savanna.html" data-transition class="next-chapter">
+  <a href="savanna.html" data-transition data-cursor="BEGIN" class="next-chapter">
     <div class="next-chapter__bg"><img src="img/hero-elephants.jpg" alt="Savanna at golden hour"></div>
     <div class="next-chapter__inner">
       <div class="next-chapter__label">BEGIN CHAPTER I</div>
-      <h2 class="next-chapter__title">Enter the Savanna →</h2>
+      <h2 class="next-chapter__title magnetic">Enter the Savanna →</h2>
     </div>
   </a>
 
